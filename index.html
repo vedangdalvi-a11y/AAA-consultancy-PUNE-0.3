@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAA Consultancy – Grow With Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1F3A;
+  --gold: #C8973A;
+  --gold-light: #E8B86D;
+  --cream: #F8F5F0;
+  --white: #FFFFFF;
+  --grey: #6B7280;
+  --light-grey: #E5E7EB;
+  --dark-grey: #374151;
+  --text: #1A2940;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(11,31,58,0.97);
+  backdrop-filter: blur(12px);
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+  border-bottom: 1px solid rgba(200,151,58,0.25);
+  transition: all 0.3s;
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700; font-size: 17px;
+  color: var(--navy);
+  box-shadow: 0 0 18px rgba(200,151,58,0.35);
+}
+
+.nav-logo-text { line-height: 1.15; }
+.nav-logo-text span:first-child {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--white); letter-spacing: 0.08em;
+}
+.nav-logo-text span:last-child {
+  font-size: 10px; color: var(--gold); letter-spacing: 0.2em;
+  text-transform: uppercase; font-weight: 500;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none; color: rgba(255,255,255,0.78);
+  font-size: 13.5px; font-weight: 400; letter-spacing: 0.04em;
+  transition: color 0.2s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--navy) !important;
+  padding: 9px 22px;
+  border-radius: 4px;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.06em !important;
+  transition: background 0.2s, transform 0.2s !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+.nav-cta::after { display: none !important; }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  width: 25px; height: 2px; background: var(--white);
+  transition: all 0.3s; border-radius: 2px;
+}
+
+.mobile-menu {
+  display: none; position: fixed; top: 70px; left: 0; right: 0; bottom: 0;
+  background: var(--navy); z-index: 999;
+  flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  text-decoration: none; color: var(--white);
+  font-size: 20px; font-family: 'Cormorant Garamond', serif; font-weight: 600;
+  letter-spacing: 0.06em; transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+.mobile-menu .mob-cta {
+  background: var(--gold); color: var(--navy) !important;
+  padding: 13px 36px; border-radius: 4px; font-size: 15px !important;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  padding: 120px 5% 80px;
+}
+
+.hero-bg-lines {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.hero-bg-lines::before {
+  content: '';
+  position: absolute; top: -100px; right: -100px;
+  width: 600px; height: 600px;
+  border: 1px solid rgba(200,151,58,0.12);
+  border-radius: 50%;
+}
+.hero-bg-lines::after {
+  content: '';
+  position: absolute; bottom: -150px; right: -50px;
+  width: 800px; height: 800px;
+  border: 1px solid rgba(200,151,58,0.07);
+  border-radius: 50%;
+}
+
+.hero-grid {
+  width: 100%; max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(200,151,58,0.12);
+  border: 1px solid rgba(200,151,58,0.3);
+  padding: 6px 16px; border-radius: 40px;
+  margin-bottom: 28px;
+}
+.hero-badge span {
+  font-size: 11.5px; letter-spacing: 0.18em;
+  color: var(--gold); font-weight: 500; text-transform: uppercase;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.12; font-weight: 600;
+  color: var(--white); margin-bottom: 24px;
+}
+.hero h1 em { color: var(--gold); font-style: normal; }
+
+.hero-desc {
+  font-size: 16px; line-height: 1.75;
+  color: rgba(255,255,255,0.62); max-width: 480px; margin-bottom: 40px;
+}
+
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 14px 32px; border-radius: 4px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.05em;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.25s; border: none; cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--gold-light); transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200,151,58,0.35);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255,255,255,0.3);
+  color: var(--white);
+  padding: 14px 32px; border-radius: 4px;
+  font-size: 14px; font-weight: 400; letter-spacing: 0.04em;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.25s; background: transparent; cursor: pointer;
+}
+.btn-outline:hover {
+  border-color: var(--gold); color: var(--gold); transform: translateY(-2px);
+}
+
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 56px;
+  padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);
+}
+.stat-item {}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 700; color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 12px; color: rgba(255,255,255,0.5);
+  margin-top: 4px; letter-spacing: 0.06em;
+}
+
+/* Hero logo card */
+.hero-visual {
+  position: relative; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+
+.logo-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200,151,58,0.2);
+  border-radius: 20px; padding: 48px 40px;
+  text-align: center; width: 100%;
+  backdrop-filter: blur(8px);
+  position: relative; overflow: hidden;
+}
+.logo-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.logo-main {
+  width: 100px; height: 100px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  border-radius: 50%; margin: 0 auto 20px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 40px rgba(200,151,58,0.4), 0 0 80px rgba(200,151,58,0.15);
+  position: relative;
+}
+
+.logo-icon-svg { width: 52px; height: 52px; }
+
+.logo-card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; color: var(--white); font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.logo-card p {
+  font-size: 11px; color: var(--gold); letter-spacing: 0.22em;
+  text-transform: uppercase; margin-top: 4px; margin-bottom: 28px;
+}
+
+.partner-logos {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  margin-top: 8px;
+}
+.partner-chip {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 40px; padding: 6px 14px;
+  font-size: 11px; color: rgba(255,255,255,0.6);
+  letter-spacing: 0.04em;
+}
+
+/* ── SECTION STYLES ── */
+section { padding: 90px 5%; }
+
+.section-label {
+  font-size: 11px; letter-spacing: 0.22em;
+  color: var(--gold); text-transform: uppercase; font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 600; line-height: 1.18; color: var(--navy);
+}
+
+.section-subtitle {
+  font-size: 15.5px; color: var(--grey); line-height: 1.72;
+  max-width: 560px; margin-top: 14px;
+}
+
+/* ── ABOUT ── */
+.about { background: var(--cream); }
+
+.about-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+
+.about-img-wrap {
+  position: relative;
+}
+.about-img {
+  width: 100%; border-radius: 12px; overflow: hidden;
+  aspect-ratio: 4/3; background: #dce3ed;
+  position: relative;
+}
+.about-img img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.about-img-accent {
+  position: absolute; bottom: -20px; right: -20px;
+  width: 160px; height: 160px;
+  background: var(--gold);
+  border-radius: 12px; z-index: -1; opacity: 0.25;
+}
+.about-badge-float {
+  position: absolute; top: 20px; left: -20px;
+  background: var(--navy); border-radius: 10px;
+  padding: 14px 18px; color: var(--white);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+.about-badge-float strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 700; color: var(--gold);
+  display: block; line-height: 1;
+}
+.about-badge-float span { font-size: 11px; color: rgba(255,255,255,0.65); letter-spacing: 0.06em; }
+
+.about-points { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+.about-point {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 14.5px; line-height: 1.6; color: var(--dark-grey);
+}
+.point-icon {
+  width: 22px; height: 22px; min-width: 22px;
+  background: rgba(200,151,58,0.15);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  margin-top: 2px;
+}
+.point-icon svg { width: 12px; height: 12px; stroke: var(--gold); }
+
+/* ── SERVICES ── */
+.services { background: var(--white); }
+.services-inner { max-width: 1100px; margin: 0 auto; }
+.services-head { text-align: center; margin-bottom: 56px; }
+.services-head .section-subtitle { margin: 14px auto 0; }
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+
+.service-card {
+  border: 1px solid var(--light-grey);
+  border-radius: 12px; padding: 32px 28px;
+  transition: all 0.3s; position: relative; overflow: hidden;
+  background: var(--white);
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0); transition: transform 0.35s; transform-origin: left;
+}
+.service-card:hover { border-color: rgba(200,151,58,0.35); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.07); }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  width: 50px; height: 50px;
+  background: rgba(200,151,58,0.1); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.service-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; }
+
+.service-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 600; color: var(--navy); margin-bottom: 10px;
+}
+.service-card p { font-size: 13.5px; color: var(--grey); line-height: 1.65; }
+.service-list {
+  margin-top: 14px; list-style: none; display: flex; flex-direction: column; gap: 6px;
+}
+.service-list li {
+  font-size: 12.5px; color: var(--dark-grey);
+  display: flex; align-items: center; gap: 7px;
+}
+.service-list li::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold); flex-shrink: 0;
+}
+
+/* ── BOOKING ── */
+.booking-section {
+  background: var(--navy); padding: 90px 5%;
+}
+.booking-inner { max-width: 880px; margin: 0 auto; }
+.booking-head { text-align: center; margin-bottom: 48px; }
+.booking-head .section-title { color: var(--white); }
+.booking-head .section-subtitle { color: rgba(255,255,255,0.55); margin: 14px auto 0; text-align: center; }
+
+.booking-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200,151,58,0.2);
+  border-radius: 16px; padding: 40px;
+}
+
+.booking-step {
+  display: flex; align-items: flex-start; gap: 12px; margin-bottom: 28px;
+}
+.step-num {
+  width: 28px; height: 28px; min-width: 28px;
+  background: var(--gold); border-radius: 50%;
+  font-size: 12px; font-weight: 700; color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+}
+.step-label {
+  font-size: 11px; letter-spacing: 0.14em; color: var(--gold);
+  text-transform: uppercase; font-weight: 600; margin-bottom: 8px;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+.form-group label {
+  font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: 0.06em;
+}
+.form-group input, .form-group select, .form-group textarea {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px; padding: 11px 15px;
+  font-size: 14px; color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.25s;
+  outline: none; width: 100%;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--gold);
+  background: rgba(200,151,58,0.05);
+}
+.form-group select option { background: var(--navy); color: var(--white); }
+
+.slot-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  margin-top: 8px;
+}
+.slot-btn {
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 6px; padding: 9px 6px;
+  font-size: 12.5px; color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.04); cursor: pointer;
+  transition: all 0.2s; text-align: center; font-family: 'DM Sans', sans-serif;
+}
+.slot-btn:hover, .slot-btn.selected {
+  border-color: var(--gold); background: rgba(200,151,58,0.15);
+  color: var(--gold-light); font-weight: 500;
+}
+.slot-btn.unavail {
+  opacity: 0.35; cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.wa-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 15px;
+  background: #25D366; border: none; border-radius: 8px;
+  color: var(--white); font-size: 15px; font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all 0.25s; margin-top: 24px;
+  text-decoration: none;
+}
+.wa-btn:hover { background: #1EBE59; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.3); }
+.wa-btn svg { width: 22px; height: 22px; fill: white; }
+
+/* ── WHY US ── */
+.why-us { background: var(--cream); }
+.why-inner { max-width: 1100px; margin: 0 auto; }
+.why-head { text-align: center; margin-bottom: 56px; }
+.why-head .section-subtitle { margin: 14px auto 0; }
+
+.why-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+}
+.why-card {
+  background: var(--white); border-radius: 12px;
+  padding: 32px 24px; text-align: center;
+  border: 1px solid var(--light-grey);
+  transition: all 0.3s;
+}
+.why-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+.why-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 700; color: var(--gold);
+  line-height: 1; margin-bottom: 8px;
+}
+.why-card h4 {
+  font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 8px;
+}
+.why-card p { font-size: 13px; color: var(--grey); line-height: 1.6; }
+
+/* ── TESTIMONIALS ── */
+.testimonials { background: var(--white); }
+.testi-inner { max-width: 1100px; margin: 0 auto; }
+.testi-head { text-align: center; margin-bottom: 56px; }
+.testi-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.testi-card {
+  border: 1px solid var(--light-grey); border-radius: 12px;
+  padding: 32px 28px; position: relative;
+}
+.testi-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 72px; line-height: 0.6; color: var(--gold); opacity: 0.5;
+  position: absolute; top: 16px; left: 24px;
+}
+.testi-card p {
+  font-size: 14px; line-height: 1.72; color: var(--dark-grey);
+  margin-top: 28px; font-style: italic;
+}
+.testi-author {
+  display: flex; align-items: center; gap: 12px; margin-top: 24px;
+}
+.testi-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy), #1e4080);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; font-weight: 600; color: var(--gold);
+  flex-shrink: 0;
+}
+.testi-info strong { font-size: 14px; color: var(--navy); display: block; }
+.testi-info span { font-size: 12px; color: var(--grey); }
+.testi-stars { color: var(--gold); font-size: 13px; margin-bottom: 4px; }
+
+/* ── CONTACT ── */
+.contact { background: var(--cream); }
+.contact-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+}
+.contact-info h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 42px); font-weight: 600; color: var(--navy); margin-bottom: 16px;
+}
+.contact-info p { font-size: 15px; color: var(--grey); line-height: 1.7; margin-bottom: 36px; }
+
+.contact-details { display: flex; flex-direction: column; gap: 20px; }
+.contact-item {
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.c-icon {
+  width: 42px; height: 42px; min-width: 42px;
+  background: var(--navy); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.c-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; }
+.c-text strong { font-size: 13px; font-weight: 600; color: var(--navy); display: block; margin-bottom: 3px; }
+.c-text span { font-size: 13.5px; color: var(--grey); line-height: 1.5; }
+.c-text a { color: var(--grey); text-decoration: none; }
+.c-text a:hover { color: var(--gold); }
+
+.hours-table { margin-top: 28px; }
+.hours-table h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; color: var(--navy); margin-bottom: 12px; font-weight: 600;
+}
+.hour-row {
+  display: flex; justify-content: space-between;
+  padding: 7px 0; border-bottom: 1px solid var(--light-grey);
+  font-size: 13px;
+}
+.hour-row:last-child { border-bottom: none; }
+.hour-row span:first-child { color: var(--dark-grey); font-weight: 500; }
+.hour-row span:last-child { color: var(--grey); }
+.hour-row.closed span:last-child { color: #dc3545; }
+
+/* Contact form */
+.contact-form-wrap {
+  background: var(--white); border-radius: 16px;
+  padding: 36px; border: 1px solid var(--light-grey);
+}
+.contact-form-wrap h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 600; color: var(--navy); margin-bottom: 24px;
+}
+
+.cf-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.cf-group label { font-size: 12px; color: var(--grey); letter-spacing: 0.05em; font-weight: 500; }
+.cf-group input, .cf-group textarea, .cf-group select {
+  border: 1px solid var(--light-grey); border-radius: 6px;
+  padding: 11px 14px; font-size: 14px; color: var(--text);
+  font-family: 'DM Sans', sans-serif; outline: none;
+  transition: border-color 0.25s; width: 100%;
+  background: var(--white);
+}
+.cf-group input:focus, .cf-group textarea:focus, .cf-group select:focus {
+  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,151,58,0.1);
+}
+.cf-group textarea { resize: vertical; min-height: 100px; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.submit-btn {
+  width: 100%; padding: 14px;
+  background: var(--navy); color: var(--white);
+  border: none; border-radius: 6px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.05em;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all 0.25s; margin-top: 8px;
+}
+.submit-btn:hover {
+  background: #0d2449; transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(11,31,58,0.25);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy); padding: 56px 5% 32px;
+  border-top: 1px solid rgba(200,151,58,0.15);
+}
+.footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px;
+}
+.footer-brand p {
+  font-size: 13.5px; color: rgba(255,255,255,0.48); line-height: 1.7;
+  margin-top: 16px; max-width: 280px;
+}
+.footer-head {
+  font-size: 12px; letter-spacing: 0.18em; color: var(--gold);
+  text-transform: uppercase; font-weight: 600; margin-bottom: 18px;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: 13.5px; color: rgba(255,255,255,0.5);
+  text-decoration: none; transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold-light); }
+.footer-bottom {
+  max-width: 1100px; margin: 40px auto 0;
+  padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12.5px; color: rgba(255,255,255,0.35);
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+  background: var(--navy); border: 1px solid var(--gold);
+  border-radius: 10px; padding: 16px 24px;
+  color: var(--white); font-size: 14px;
+  transform: translateY(100px); opacity: 0;
+  transition: all 0.4s; max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast strong { color: var(--gold); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+  .hero-visual { display: none; }
+  .about-inner { grid-template-columns: 1fr; gap: 40px; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .about-badge-float { display: none; }
+  .slot-grid { grid-template-columns: repeat(3, 1fr); }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  nav { padding: 0 4%; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 70px 5%; }
+  .services-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .booking-card { padding: 24px 18px; }
+  .slot-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .cf-row { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+}
+
+/* Animate on scroll */
+.fade-up {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">AAA</div>
+    <div class="nav-logo-text">
+      <span>AAA CONSULTANCY</span>
+      <span>Grow With Us</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-cta">Book Consultation</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#why" onclick="toggleMenu()">Why Us</a>
+  <a href="#testimonials" onclick="toggleMenu()">Clients</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#booking" class="mob-cta" onclick="toggleMenu()">Book Consultation</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge fade-up">
+        <div class="hero-badge-dot"></div>
+        <span>Franchise &amp; Business Consulting</span>
+      </div>
+      <h1 class="fade-up">Grow Your Business with <em>Expert Guidance</em></h1>
+      <p class="hero-desc fade-up">
+        AAA Consultancy bridges ambitious brands with the right investors, and empowers new investors to find their perfect franchise — in Pune and across India.
+      </p>
+      <div class="hero-actions fade-up">
+        <a href="#booking" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          Book a Consultation
+        </a>
+        <a href="#services" class="btn-outline">
+          Explore Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats fade-up">
+        <div class="stat-item">
+          <div class="stat-num">100+</div>
+          <div class="stat-label">Franchise Deals</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Brand Partners</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">7+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual fade-up">
+      <div class="logo-card">
+        <div class="logo-main">
+          <svg class="logo-icon-svg" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="26,4 46,44 6,44" fill="none" stroke="#0B1F3A" stroke-width="3.5" stroke-linejoin="round"/>
+            <line x1="16" y1="36" x2="26" y2="18" stroke="#0B1F3A" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="36" y1="36" x2="26" y2="18" stroke="#0B1F3A" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2>AAA CONSULTANCY</h2>
+        <p>Grow With Us</p>
+        <div class="partner-logos">
+          <span class="partner-chip">🧀 Crazy Cheesy</span>
+          <span class="partner-chip">☕ Beyond Temptation</span>
+          <span class="partner-chip">🍔 McDonald's</span>
+          <span class="partner-chip">🍜 South Twist</span>
+          <span class="partner-chip">🍫 Chocolate Bistro</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap fade-up">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Office">
+        <div class="about-img-accent"></div>
+        <div class="about-badge-float">
+          <strong>7+</strong>
+          <span>Years of Trust</span>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Your Trusted Partner in Franchise &amp; Business Growth</h2>
+      <p class="section-subtitle">
+        Established in Pune, AAA Consultancy specialises in connecting established brands with motivated franchise partners, and guiding new investors through every step of their business journey.
+      </p>
+      <div class="about-points">
+        <div class="about-point">
+          <div class="point-icon"><svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span>Expert franchise development, master franchise search &amp; expansion strategy for brands across India.</span>
+        </div>
+        <div class="about-point">
+          <div class="point-icon"><svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span>End-to-end investor support — from café franchise selection to ROI calculation and location finding.</span>
+        </div>
+        <div class="about-point">
+          <div class="point-icon"><svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span>Trusted by leading F&amp;B brands including McDonald's, Crazy Cheesy, Beyond Temptation &amp; South Twist.</span>
+        </div>
+        <div class="about-point">
+          <div class="point-icon"><svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <span>Based in Anand Nagar, Pune — serving clients across Maharashtra and pan-India.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-head fade-up">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Comprehensive Consulting Services</h2>
+      <p class="section-subtitle">Whether you're a brand looking to expand or an investor looking to start, we have the expertise to make it happen.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.7"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2M8 7V5a2 2 0 0 0-4 0v2"/></svg>
+        </div>
+        <h3>Franchise Development</h3>
+        <p>Helping brands build scalable franchise models and identify the right partners for growth.</p>
+        <ul class="service-list">
+          <li>Franchise Module Preparation</li>
+          <li>Master Franchise Search</li>
+          <li>Expansion Strategy</li>
+          <li>Investor Finding &amp; Lead Conversion</li>
+        </ul>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.7"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Brand Expansion</h3>
+        <p>Strategic planning and execution to expand your brand across new markets and geographies.</p>
+        <ul class="service-list">
+          <li>Menu Setup &amp; Standardisation</li>
+          <li>Marketing Strategy</li>
+          <li>Staff Sales Training</li>
+          <li>Operations Support</li>
+        </ul>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>Investor Services</h3>
+        <p>Complete hand-holding for new investors — from choosing the right franchise to signing the agreement.</p>
+        <ul class="service-list">
+          <li>Café Franchise Selection</li>
+          <li>Budget-Friendly Options</li>
+          <li>Location Finding</li>
+          <li>Agreement &amp; ROI Calculation</li>
+        </ul>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Master Franchise Opportunity</h3>
+        <p>Exclusive master franchise positions available across India — own the rights to an entire region.</p>
+        <ul class="service-list">
+          <li>Territory Mapping</li>
+          <li>Sub-franchise Management</li>
+          <li>Royalty Structure Planning</li>
+          <li>Marketing Rights</li>
+        </ul>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.7"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Financial Advisory</h3>
+        <p>Transparent ROI projections, investment planning, and break-even analysis before you commit.</p>
+        <ul class="service-list">
+          <li>ROI Calculation</li>
+          <li>Investment Planning</li>
+          <li>Break-Even Analysis</li>
+          <li>Budget Optimisation</li>
+        </ul>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.7"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <h3>Full Support &amp; Onboarding</h3>
+        <p>We stay with you through setup, launch, and beyond — ensuring your business succeeds from day one.</p>
+        <ul class="service-list">
+          <li>Location Shortlisting</li>
+          <li>Agreement Facilitation</li>
+          <li>Launch Support</li>
+          <li>Ongoing Marketing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="booking">
+  <div class="booking-inner">
+    <div class="booking-head fade-up">
+      <div class="section-label" style="color:var(--gold-light);">Schedule a Meeting</div>
+      <h2 class="section-title">Book Your Consultation</h2>
+      <p class="section-subtitle">Choose your preferred date and time slot. We'll confirm your appointment via WhatsApp.</p>
+    </div>
+    <div class="booking-card fade-up">
+      <div class="booking-step">
+        <div class="step-num">1</div>
+        <div style="flex:1">
+          <div class="step-label">Your Details</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="b-name" placeholder="Rahul Sharma">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="b-phone" placeholder="+91 98765 43210">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Consultation Type</label>
+            <select id="b-type">
+              <option value="">— Select a service —</option>
+              <option>Franchise Development (Brand)</option>
+              <option>Investor Guidance (New Investor)</option>
+              <option>Master Franchise Enquiry</option>
+              <option>Marketing &amp; Expansion Strategy</option>
+              <option>ROI &amp; Financial Planning</option>
+              <option>General Business Enquiry</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-step">
+        <div class="step-num">2</div>
+        <div style="flex:1">
+          <div class="step-label">Choose Date</div>
+          <div class="form-group">
+            <input type="date" id="b-date" min="">
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-step">
+        <div class="step-num">3</div>
+        <div style="flex:1">
+          <div class="step-label">Select Time Slot</div>
+          <div class="slot-grid" id="slotGrid">
+            <button class="slot-btn" onclick="selectSlot(this, '9:00 AM')">9:00 AM</button>
+            <button class="slot-btn" onclick="selectSlot(this, '10:00 AM')">10:00 AM</button>
+            <button class="slot-btn" onclick="selectSlot(this, '11:00 AM')">11:00 AM</button>
+            <button class="slot-btn" onclick="selectSlot(this, '12:00 PM')">12:00 PM</button>
+            <button class="slot-btn" onclick="selectSlot(this, '2:00 PM')">2:00 PM</button>
+            <button class="slot-btn" onclick="selectSlot(this, '3:00 PM')">3:00 PM</button>
+            <button class="slot-btn" onclick="selectSlot(this, '4:00 PM')">4:00 PM</button>
+            <button class="slot-btn" onclick="selectSlot(this, '5:00 PM')">5:00 PM</button>
+            <button class="slot-btn" onclick="selectSlot(this, '6:00 PM')">6:00 PM</button>
+            <button class="slot-btn" onclick="selectSlot(this, '7:00 PM')">7:00 PM</button>
+            <button class="slot-btn" onclick="selectSlot(this, '8:00 PM')">8:00 PM</button>
+            <button class="slot-btn" onclick="selectSlot(this, '9:00 PM')">9:00 PM</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="wa-btn" onclick="bookOnWhatsApp()">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        Confirm Booking via WhatsApp
+      </button>
+      <p style="text-align:center; margin-top:12px; font-size:12px; color:rgba(255,255,255,0.35);">
+        Mon–Sat · 9 AM – 10 PM · Sunday Closed
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us" id="why">
+  <div class="why-inner">
+    <div class="why-head fade-up">
+      <div class="section-label">Why AAA Consultancy</div>
+      <h2 class="section-title">Trusted by Brands &amp; Investors Alike</h2>
+      <p class="section-subtitle">We combine industry depth with personal attention — so you never feel lost in your business journey.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <div class="why-num">100+</div>
+        <h4>Franchise Deals Closed</h4>
+        <p>Successfully matched investors and brands across Maharashtra and beyond.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-num">5+</div>
+        <h4>Premium Brand Partners</h4>
+        <p>Exclusive relationships with top F&amp;B brands in India.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-num">7+</div>
+        <h4>Years of Expertise</h4>
+        <p>Deep market knowledge built through years of on-ground experience in Pune.</p>
+      </div>
+      <div class="why-card fade-up">
+        <div class="why-num">360°</div>
+        <h4>End-to-End Support</h4>
+        <p>From first consultation to launch day and beyond — we're with you every step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testi-inner">
+    <div class="testi-head fade-up">
+      <div class="section-label">Client Stories</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p>AAA Consultancy guided me through every step of opening my first franchise. The ROI projections were spot on and the location they helped me find has been performing brilliantly.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RK</div>
+          <div class="testi-info">
+            <strong>Rajan Kulkarni</strong>
+            <span>Franchise Owner, Crazy Cheesy – Pune</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p>As a brand looking to expand beyond Mumbai, we needed a consultancy that truly understood the Pune market. AAA Consultancy delivered exactly what they promised — quality investors, fast conversions.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PS</div>
+          <div class="testi-info">
+            <strong>Priya Sharma</strong>
+            <span>Founder, South Twist Restaurant Chain</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p>The team at AAA is incredibly professional. They helped us finalise our master franchise agreement and trained our staff efficiently. Our outlet opened on schedule and has been profitable from month two.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AM</div>
+          <div class="testi-info">
+            <strong>Anand Mehta</strong>
+            <span>Investor, Beyond Temptation Café – Kothrud</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="fade-up">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="contact-info" style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,42px);font-weight:600;color:var(--navy);margin-bottom:12px;">Let's Start a Conversation</h2>
+      <p style="font-size:15px;color:var(--grey);line-height:1.7;margin-bottom:32px;">Have a question about franchising, investment, or our services? Reach out to us directly — we're happy to help.</p>
+
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.7"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="c-text">
+            <strong>Address</strong>
+            <span>Sinhgad Rd, Anand Nagar,<br>Pune, Maharashtra 411051</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.7"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="c-text">
+            <strong>Phone / WhatsApp</strong>
+            <a href="tel:+917822002810"><span>+91 78220 02810</span></a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">
+            <svg viewBox="0 0 24 24" stroke-width="1.7"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="c-text">
+            <strong>Email</strong>
+            <a href="mailto:info@aaaconsultancy.in"><span>info@aaaconsultancy.in</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hours-table">
+        <h4>Business Hours</h4>
+        <div class="hour-row closed"><span>Sunday</span><span>Closed</span></div>
+        <div class="hour-row"><span>Monday</span><span>9:00 AM – 10:00 PM</span></div>
+        <div class="hour-row"><span>Tuesday</span><span>9:00 AM – 10:00 PM</span></div>
+        <div class="hour-row"><span>Wednesday</span><span>9:00 AM – 10:00 PM</span></div>
+        <div class="hour-row"><span>Thursday</span><span>9:00 AM – 10:00 PM</span></div>
+        <div class="hour-row"><span>Friday</span><span>9:00 AM – 10:00 PM</span></div>
+        <div class="hour-row"><span>Saturday</span><span>9:00 AM – 10:00 PM</span></div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap fade-up">
+      <h3>Send Us a Message</h3>
+      <div class="cf-row">
+        <div class="cf-group">
+          <label>First Name</label>
+          <input type="text" id="cf-fname" placeholder="Rahul">
+        </div>
+        <div class="cf-group">
+          <label>Last Name</label>
+          <input type="text" id="cf-lname" placeholder="Sharma">
+        </div>
+      </div>
+      <div class="cf-group">
+        <label>Email Address</label>
+        <input type="email" id="cf-email" placeholder="rahul@example.com">
+      </div>
+      <div class="cf-group">
+        <label>Phone Number</label>
+        <input type="tel" id="cf-phone" placeholder="+91 98765 43210">
+      </div>
+      <div class="cf-group">
+        <label>Subject</label>
+        <select id="cf-subject">
+          <option value="">Select a topic</option>
+          <option>Franchise Enquiry</option>
+          <option>Investor Guidance</option>
+          <option>Brand Partnership</option>
+          <option>Master Franchise</option>
+          <option>General Query</option>
+        </select>
+      </div>
+      <div class="cf-group">
+        <label>Message</label>
+        <textarea id="cf-message" placeholder="Tell us briefly about your goals or queries…"></textarea>
+      </div>
+      <button class="submit-btn" onclick="sendContactForm()">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="display:inline-flex;">
+        <div class="nav-logo-icon">AAA</div>
+        <div class="nav-logo-text">
+          <span>AAA CONSULTANCY</span>
+          <span>Grow With Us</span>
+        </div>
+      </div>
+      <p>Bridging ambitious brands with motivated investors across India. Your growth is our mission.</p>
+    </div>
+    <div>
+      <div class="footer-head">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#booking">Book Consultation</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-head">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:+917822002810">+91 78220 02810</a></li>
+        <li><a href="mailto:info@aaaconsultancy.in">info@aaaconsultancy.in</a></li>
+        <li><a href="https://wa.me/917822002810" target="_blank">WhatsApp Us</a></li>
+        <li style="color:rgba(255,255,255,0.35);font-size:13px;margin-top:4px;">Sinhgad Rd, Anand Nagar,<br>Pune 411051</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AAA Consultancy. All rights reserved.</span>
+    <span>Sinhgad Rd, Anand Nagar, Pune 411051</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('b-date').min = today;
+document.getElementById('b-date').value = today;
+
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+let selectedSlot = '';
+function selectSlot(btn, time) {
+  if (btn.classList.contains('unavail')) return;
+  document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedSlot = time;
+}
+
+function bookOnWhatsApp() {
+  const name  = document.getElementById('b-name').value.trim();
+  const phone = document.getElementById('b-phone').value.trim();
+  const type  = document.getElementById('b-type').value;
+  const date  = document.getElementById('b-date').value;
+
+  if (!name)  { showToast('Please enter your name.'); return; }
+  if (!phone) { showToast('Please enter your phone number.'); return; }
+  if (!type)  { showToast('Please select a consultation type.'); return; }
+  if (!date)  { showToast('Please choose a date.'); return; }
+  if (!selectedSlot) { showToast('Please select a time slot.'); return; }
+
+  const fDate = new Date(date).toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  const msg = encodeURIComponent(
+    `Hello AAA Consultancy! 🙏\n\n` +
+    `I'd like to book a consultation:\n\n` +
+    `👤 *Name:* ${name}\n` +
+    `📞 *Phone:* ${phone}\n` +
+    `📋 *Service:* ${type}\n` +
+    `📅 *Date:* ${fDate}\n` +
+    `⏰ *Time:* ${selectedSlot}\n\n` +
+    `Please confirm my appointment. Thank you!`
+  );
+
+  window.open(`https://wa.me/917822002810?text=${msg}`, '_blank');
+}
+
+function sendContactForm() {
+  const fn  = document.getElementById('cf-fname').value.trim();
+  const ln  = document.getElementById('cf-lname').value.trim();
+  const em  = document.getElementById('cf-email').value.trim();
+  const ph  = document.getElementById('cf-phone').value.trim();
+  const sub = document.getElementById('cf-subject').value;
+  const msg = document.getElementById('cf-message').value.trim();
+
+  if (!fn || !ph) { showToast('Please fill in your name and phone number.'); return; }
+
+  const waMsg = encodeURIComponent(
+    `Hello AAA Consultancy! 🙏\n\n` +
+    `*New Website Enquiry*\n\n` +
+    `👤 *Name:* ${fn} ${ln}\n` +
+    `📞 *Phone:* ${ph}\n` +
+    (em ? `📧 *Email:* ${em}\n` : '') +
+    (sub ? `📋 *Subject:* ${sub}\n` : '') +
+    (msg ? `\n💬 *Message:*\n${msg}` : '')
+  );
+
+  window.open(`https://wa.me/917822002810?text=${waMsg}`, '_blank');
+  showToast('✓ Opening WhatsApp…', true);
+}
+
+function showToast(msg, success = false) {
+  const t = document.getElementById('toast');
+  t.innerHTML = msg;
+  t.style.borderColor = success ? '#25D366' : 'var(--gold)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 60) nav.style.padding = '0 5%';
+});
+
+document.getElementById('b-date').addEventListener('change', function() {
+  const local = new Date(this.value + 'T00:00:00');
+  if (local.getDay() === 0) {
+    showToast('We are closed on Sundays. Please pick another day.');
+    this.value = '';
+  }
+});
+</script>
+</body>
+</html>
